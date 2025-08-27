@@ -1,43 +1,29 @@
-import { useEffect, useState } from "react"
+import { useCatImage } from "./hooks/useCatImage"
+import { useCatFact } from "./hooks/useCatFact"
 
 
 export function App() {
 
-    const CAT_ENDPOINT_RANDOM_FACT = 'https://catfact.ninja/fact'
+    const { fact, refreshFact } = useCatFact()
 
-    const [fact, setFact] = useState()
+    const { imageUrl } = useCatImage({ fact })
 
-    const [imageUrl, setImageUrl] = useState()
 
-    useEffect(() => {
-        fetch(CAT_ENDPOINT_RANDOM_FACT)
-            .then(res => res.json())
-            .then(data => {
-                const { fact } = data
-                setFact(fact)
-            })
 
-    }, [])
-    useEffect(() => {
 
-        if (!fact) return
-        const firstWord = fact.split(' ', 3).join(' ')
 
-        fetch(`https://cataas.com/cat/says/${firstWord}?filter=mono&fontColor=orange&fontSize=50&json=true`)
-            .then(res => res.json())
-            .then(data => {
-                const { url } = data
-                console.log(url)
-                setImageUrl(url)
-            })
+    const handleClick = () => {
 
-    }, [fact])
+        refreshFact()
+    }
 
     return (
 
         <main>
 
             <h1>App de gatitos</h1>
+            <button onClick={handleClick} >Get new fact</button>
+
             <section>
 
                 {fact && <h2>{fact} </h2>}
